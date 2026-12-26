@@ -198,7 +198,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 <section id="bench">
 <h2>In the forest, scans and synth are hard to tell apart</h2>
-<p>Flora's glade view, same frame, rendered once with the scans and once with <code>FLORA_MATERIALS=matsynth</code>. Ground, rock and bark are the only things that change. Press the button to flip the right image and try to spot which is which.</p>
+<p>Flora's glade view, same frame, rendered once with the scans and once with <code>FLORA_MATERIALS=mapsynth</code>. Ground, rock and bark are the only things that change. Press the button to flip the right image and try to spot which is which.</p>
 <div class="flip"><button id="flipbtn" type="button">Flip right image to scans</button><span id="fliplbl">Left: scans. Right: MapSynth.</span></div>
 <div class="hero">
 <figure><img src="bench_glade_scan.jpg" alt="Flora glade with Poly Haven scan materials"><figcaption>Poly Haven scans</figcaption></figure>
@@ -250,7 +250,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 <section id="run">
 <h2>Run it</h2>
-<p>Repo <a href="https://github.com/xirtus/Matsynth">github.com/xirtus/Matsynth</a> (MPL-2.0, depends only on <code>image</code>). Foreplay's Flora pins it by commit; the engine plugin card is <code>plugins/matsynth.fplugin</code>.</p>
+<p>Repo <a href="https://github.com/xirtus/mapsynth">github.com/xirtus/mapsynth</a> (MPL-2.0, depends only on <code>image</code>). Foreplay's Flora pins it by commit; the engine plugin card is <code>plugins/matsynth.fplugin</code>.</p>
 <pre><button class="copy" type="button">Copy</button><code># every shipped preset with its scores
 cargo run --release -- list
 # grow one, written with Poly Haven names (pine_bark_diff_1k.png ...)
@@ -264,7 +264,7 @@ cargo run --release -- fit --refs DIR --scan rock_wall_08 --engine rock --size-m
 cargo run --release -- ab --refs DIR --out ab/ --fit
 
 # Flora with grown materials instead of scans (in Foreplay)
-FLORA_MATERIALS=matsynth cargo run --release -p foreplay-flora --bin flora_forest -- --capture shots --views floor,glade --msaa 1</code></pre>
+FLORA_MATERIALS=mapsynth cargo run --release -p foreplay-flora --bin flora_forest -- --capture shots --views floor,glade --msaa 1</code></pre>
 <p>From Rust: <code>mapsynth::presets::get("rock_wall_08").unwrap().grow(1024)</code> returns a <code>Material</code> (albedo, height, roughness; <code>.normals()</code>, <code>.write(dir, stem)</code>). <code>mapsynth::flora_layers(n, seed)</code> returns Flora's four RGBA layer pairs.</p>
 </section>
 

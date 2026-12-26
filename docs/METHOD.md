@@ -22,7 +22,7 @@ Full report with side-by-sides, scores and the method: `docs/reports/matsynth/in
 ```sh
 cargo run --release -- gen --out out/ [--size 2048] [--seed 7]
 cargo run --release -- ab --refs DIR --out ab/ [--fit]
-FLORA_MATERIALS=matsynth cargo run --release -p foreplay-flora --bin flora_forest -- --capture shots --views floor,glade --msaa 1
+FLORA_MATERIALS=mapsynth cargo run --release -p foreplay-flora --bin flora_forest -- --capture shots --views floor,glade --msaa 1
 ```
 
 `ab` needs the scans' `<name>_{diff,nor_gl,rough}_1k.jpg` in DIR (Poly Haven, CC0). It writes
